@@ -1,0 +1,539 @@
+{
+  "method": "hnsw",
+  "k": 4,
+  "chunks": "120/20",
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "direct factual",
+      "question": "What does the order of a B+ tree mean?",
+      "expect": "answer",
+      "status": "answered",
+      "reason": "evidence rule satisfied",
+      "decision_correct": true,
+      "expected_source_hit": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#018",
+          "score": 0.3309,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Results > B+ tree with several threads"
+        },
+        {
+          "rank": 2,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#006",
+          "score": 0.301,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Concurrent B+ tree (bplus_tree.py)"
+        },
+        {
+          "rank": 3,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#020",
+          "score": 0.2793,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Results > R-tree vs linear scan"
+        },
+        {
+          "rank": 4,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#016",
+          "score": 0.2626,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Results > B+ tree vs LSM tree"
+        }
+      ],
+      "answer": "That is the reason write-heavy systems (RocksDB, Cassandra) use LSM trees, and it is not visible when the B+ tree is in RAM. [2] an R-tree insert has to choose a subtree at every level and sometimes split. [1] With 90% inserts the R-tree is only 2.6× ahead, and with 100% inserts the list would win. [1]",
+      "citations": [
+        {
+          "number": 1,
+          "chunk_id": "lab04/README.md#020",
+          "source": "lab04/README.md",
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Results > R-tree vs linear scan"
+        },
+        {
+          "number": 2,
+          "chunk_id": "lab04/README.md#016",
+          "source": "lab04/README.md",
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Results > B+ tree vs LSM tree"
+        }
+      ],
+      "citation_check": true,
+      "citation_detail": "3 sentence(s) verified",
+      "key_facts": {
+        "maximum number of children": false
+      },
+      "key_facts_present": false
+    },
+    {
+      "id": "Q2",
+      "type": "paraphrased",
+      "question": "Why does the system have to force its log records onto stable storage before it writes a changed page to disk?",
+      "expect": "answer",
+      "status": "answered",
+      "reason": "evidence rule satisfied",
+      "decision_correct": true,
+      "expected_source_hit": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "source": "lab08/README.md",
+          "chunk_id": "lab08/README.md#006",
+          "score": 0.4361,
+          "heading": "Lab 8 - Crash Recovery with ARIES > Write-ahead logging"
+        },
+        {
+          "rank": 2,
+          "source": "lab08/README.md",
+          "chunk_id": "lab08/README.md#007",
+          "score": 0.4073,
+          "heading": "Lab 8 - Crash Recovery with ARIES > Write-ahead logging"
+        },
+        {
+          "rank": 3,
+          "source": "lab08/README.md",
+          "chunk_id": "lab08/README.md#008",
+          "score": 0.2991,
+          "heading": "Lab 8 - Crash Recovery with ARIES > Write-ahead logging > LSN vocabulary"
+        },
+        {
+          "rank": 4,
+          "source": "lab08/README.md",
+          "chunk_id": "lab08/README.md#011",
+          "score": 0.2548,
+          "heading": "Lab 8 - Crash Recovery with ARIES > What survives a crash"
+        }
+      ],
+      "answer": "A data page may be written to disk only after every log record that changed it is on stable storage. [1] Name; Where it lives; Meaning. lsn; each log record; position of the record in the log. prev_lsn; each transaction record; previous record of the same transaction; the backward chain undo walks. page_lsn; each page, on disk and in the buffer; last change applied to this page. rec_lsn; DPT entry for a dirty buffered page; first change that made the page dirty since it was last clean. last_lsn; ATT entry; most recent record written by the transaction. flushed_lsn; log manager; everything up to here is on stable storage. undo_next_lsn; CLR; next record of that transaction that still needs undoing. master record; stable storage; LSN of the last complete checkpoint. [2] MiniARIES.crash() keeps exactly what a real disk would keep: Survives; Lost. data pages on disk, each with its page_lsn; the buffer pool and every dirty page in it. the stable log, records 1 .. flushed_lsn; the unflushed log tail. the master record (master_lsn); the transaction table and the dirty page table. the audit trail; crash points and other in-memory flags. [3]",
+      "citations": [
+        {
+          "number": 1,
+          "chunk_id": "lab08/README.md#006",
+          "source": "lab08/README.md",
+          "heading": "Lab 8 - Crash Recovery with ARIES > Write-ahead logging"
+        },
+        {
+          "number": 2,
+          "chunk_id": "lab08/README.md#008",
+          "source": "lab08/README.md",
+          "heading": "Lab 8 - Crash Recovery with ARIES > Write-ahead logging > LSN vocabulary"
+        },
+        {
+          "number": 3,
+          "chunk_id": "lab08/README.md#011",
+          "source": "lab08/README.md",
+          "heading": "Lab 8 - Crash Recovery with ARIES > What survives a crash"
+        }
+      ],
+      "citation_check": true,
+      "citation_detail": "3 sentence(s) verified",
+      "key_facts": {
+        "flushedlsn": false
+      },
+      "key_facts_present": false
+    },
+    {
+      "id": "Q3",
+      "type": "two passages",
+      "question": "How does latch crabbing keep concurrent B+ tree inserts safe, and how does a snapshot let a reader see a consistent version of the data?",
+      "expect": "answer",
+      "status": "answered",
+      "reason": "evidence rule satisfied",
+      "decision_correct": true,
+      "expected_source_hit": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#003",
+          "score": 0.2648,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Concurrent B+ tree (bplus_tree.py)"
+        },
+        {
+          "rank": 2,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#000",
+          "score": 0.2388,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree"
+        },
+        {
+          "rank": 3,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#018",
+          "score": 0.2378,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Results > B+ tree with several threads"
+        },
+        {
+          "rank": 4,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#017",
+          "score": 0.1964,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Results > B+ tree with several threads"
+        }
+      ],
+      "answer": "File; What it is. bplus_tree.py; Concurrent B+ tree (latch crabbing) with bulk loading. lsm_tree.py; LSM tree: memtable, SSTable files with Bloom filter + sparse index, compaction. rtree.py; R-tree for 2-D data: window queries and k-nearest-neighbour search. test_indexes.py; Sanity checks: every structure is compared with a simple, obviously correct model. bench_indexes.py; The benchmark: prints the tables below and saves index_bench.png. [1] What this lab shows is correctness: test_indexes.py runs 8 writers and 4 readers at the same time and checks that no insert is lost, no reader sees a broken node, and the tree is still a valid B+ tree at the end. [3] without a GIL, the same latching protocol is what lets readers and writers in different parts of the tree run in parallel. [2]",
+      "citations": [
+        {
+          "number": 1,
+          "chunk_id": "lab04/README.md#000",
+          "source": "lab04/README.md",
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree"
+        },
+        {
+          "number": 2,
+          "chunk_id": "lab04/README.md#018",
+          "source": "lab04/README.md",
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Results > B+ tree with several threads"
+        },
+        {
+          "number": 3,
+          "chunk_id": "lab04/README.md#017",
+          "source": "lab04/README.md",
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Results > B+ tree with several threads"
+        }
+      ],
+      "citation_check": true,
+      "citation_detail": "3 sentence(s) verified",
+      "key_facts": {
+        "latch": true,
+        "snapshot": false
+      },
+      "key_facts_present": false
+    },
+    {
+      "id": "Q4",
+      "type": "unrelated",
+      "question": "What is the best recipe for chocolate chip cookies?",
+      "expect": "abstain",
+      "status": "insufficient_evidence",
+      "reason": "key term(s) not in the course guides: chip, chocolate, cookie, recipe (the question may rest on an unsupported premise)",
+      "decision_correct": true,
+      "expected_source_hit": null,
+      "retrieved": [
+        {
+          "rank": 1,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#012",
+          "score": 0.2597,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Results"
+        },
+        {
+          "rank": 2,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#011",
+          "score": 0.1312,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > R-tree (rtree.py)"
+        },
+        {
+          "rank": 3,
+          "source": "lab02/README.md",
+          "chunk_id": "lab02/README.md#003",
+          "score": 0.0,
+          "heading": "Lab 2 — Buffer Pool, Row vs Column Storage, Page Encryption > Results"
+        },
+        {
+          "rank": 4,
+          "source": "lab02/README.md",
+          "chunk_id": "lab02/README.md#005",
+          "score": 0.0,
+          "heading": "Lab 2 — Buffer Pool, Row vs Column Storage, Page Encryption > Results > Replacement policies (bench_buffer.py)"
+        }
+      ],
+      "answer": "The course guides do not cover this question.",
+      "citations": [],
+      "citation_check": true,
+      "citation_detail": "no citations (abstained)",
+      "key_facts": {},
+      "key_facts_present": null
+    },
+    {
+      "id": "Q5",
+      "type": "misleading premise",
+      "question": "Since Raft elects a new leader after a heartbeat timeout, why does the Raft implementation in Lab 8 use two-phase commit for its elections?",
+      "expect": "abstain",
+      "status": "insufficient_evidence",
+      "reason": "key term(s) not in the course guides: elect, election, raft (the question may rest on an unsupported premise)",
+      "decision_correct": true,
+      "expected_source_hit": null,
+      "retrieved": [
+        {
+          "rank": 1,
+          "source": "lab08/disaster_recovery_plan.md",
+          "chunk_id": "lab08/disaster_recovery_plan.md#011",
+          "score": 0.1627,
+          "heading": "Disaster Recovery Plan - Course Ledger Service (worked example) > Runbooks > R1 - Automatic failover inside site A (F2, F3)"
+        },
+        {
+          "rank": 2,
+          "source": "lab08/README.md",
+          "chunk_id": "lab08/README.md#000",
+          "score": 0.0897,
+          "heading": "Lab 8 - Crash Recovery with ARIES"
+        },
+        {
+          "rank": 3,
+          "source": "lab08/practice/STUDENT_TASK.md",
+          "chunk_id": "lab08/practice/STUDENT_TASK.md#003",
+          "score": 0.0858,
+          "heading": "Practice 8 — Build a recoverable page store > Required behavior > Pages, keys, and inputs"
+        },
+        {
+          "rank": 4,
+          "source": "lab08/README.md",
+          "chunk_id": "lab08/README.md#003",
+          "score": 0.0833,
+          "heading": "Lab 8 - Crash Recovery with ARIES > How this lab fits the course"
+        }
+      ],
+      "answer": "The course guides do not cover this question.",
+      "citations": [],
+      "citation_check": true,
+      "citation_detail": "no citations (abstained)",
+      "key_facts": {},
+      "key_facts_present": null
+    }
+  ],
+  "comparison": [
+    {
+      "id": "Q1",
+      "type": "direct factual",
+      "question": "What does the order of a B+ tree mean?",
+      "expect": "answer",
+      "status": "answered",
+      "reason": "evidence rule satisfied",
+      "decision_correct": true,
+      "expected_source_hit": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#021",
+          "score": 0.3491,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Results > B+ tree vs LSM tree"
+        },
+        {
+          "rank": 2,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#011",
+          "score": 0.3009,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > LSM tree (lsm_tree.py)"
+        }
+      ],
+      "answer": "the B+ tree is in RAM. [1]",
+      "citations": [
+        {
+          "number": 1,
+          "chunk_id": "lab04/README.md#021",
+          "source": "lab04/README.md",
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Results > B+ tree vs LSM tree"
+        }
+      ],
+      "citation_check": true,
+      "citation_detail": "1 sentence(s) verified",
+      "key_facts": {
+        "maximum number of children": false
+      },
+      "key_facts_present": false,
+      "chunks": "100/20",
+      "k": 2,
+      "chunk_count": 291
+    },
+    {
+      "id": "Q1",
+      "type": "direct factual",
+      "question": "What does the order of a B+ tree mean?",
+      "expect": "answer",
+      "status": "answered",
+      "reason": "evidence rule satisfied",
+      "decision_correct": true,
+      "expected_source_hit": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#021",
+          "score": 0.3491,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Results > B+ tree vs LSM tree"
+        },
+        {
+          "rank": 2,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#011",
+          "score": 0.3009,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > LSM tree (lsm_tree.py)"
+        },
+        {
+          "rank": 3,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#023",
+          "score": 0.2874,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Results > B+ tree with several threads"
+        },
+        {
+          "rank": 4,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#007",
+          "score": 0.284,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Concurrent B+ tree (bplus_tree.py)"
+        },
+        {
+          "rank": 5,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#002",
+          "score": 0.2829,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Concurrent B+ tree (bplus_tree.py)"
+        }
+      ],
+      "answer": "All values live in the leaves, and every leaf points to its right sibling, so a range scan finds the first leaf and then just walks sideways. order is the maximum number of children of an internal node; a node holds at most order - 1 keys. [3] the B+ tree is in RAM. [1] reader sees a broken node, and the tree is still a valid B+ tree at the end. [2]",
+      "citations": [
+        {
+          "number": 1,
+          "chunk_id": "lab04/README.md#021",
+          "source": "lab04/README.md",
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Results > B+ tree vs LSM tree"
+        },
+        {
+          "number": 2,
+          "chunk_id": "lab04/README.md#023",
+          "source": "lab04/README.md",
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Results > B+ tree with several threads"
+        },
+        {
+          "number": 3,
+          "chunk_id": "lab04/README.md#002",
+          "source": "lab04/README.md",
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Concurrent B+ tree (bplus_tree.py)"
+        }
+      ],
+      "citation_check": true,
+      "citation_detail": "3 sentence(s) verified",
+      "key_facts": {
+        "maximum number of children": true
+      },
+      "key_facts_present": true,
+      "chunks": "100/20",
+      "k": 5,
+      "chunk_count": 291
+    },
+    {
+      "id": "Q1",
+      "type": "direct factual",
+      "question": "What does the order of a B+ tree mean?",
+      "expect": "answer",
+      "status": "answered",
+      "reason": "evidence rule satisfied",
+      "decision_correct": true,
+      "expected_source_hit": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#015",
+          "score": 0.2624,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Summary"
+        },
+        {
+          "rank": 2,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#016",
+          "score": 0.2588,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Simplifications"
+        }
+      ],
+      "answer": "The B+ tree is in memory only (no pages on disk) and delete does not merge nodes. [2] The LSM tree has no write-ahead log, so the memtable is lost on a crash; it does not reload existing SSTables on start; one lock protects the whole tree; compaction runs in the foreground inside put. [2] B+ tree; point lookups and range scans, stable read cost; random page writes, splits. [1]",
+      "citations": [
+        {
+          "number": 1,
+          "chunk_id": "lab04/README.md#015",
+          "source": "lab04/README.md",
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Summary"
+        },
+        {
+          "number": 2,
+          "chunk_id": "lab04/README.md#016",
+          "source": "lab04/README.md",
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Simplifications"
+        }
+      ],
+      "citation_check": true,
+      "citation_detail": "3 sentence(s) verified",
+      "key_facts": {
+        "maximum number of children": false
+      },
+      "key_facts_present": false,
+      "chunks": "200/40",
+      "k": 2,
+      "chunk_count": 186
+    },
+    {
+      "id": "Q1",
+      "type": "direct factual",
+      "question": "What does the order of a B+ tree mean?",
+      "expect": "answer",
+      "status": "answered",
+      "reason": "evidence rule satisfied",
+      "decision_correct": true,
+      "expected_source_hit": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#015",
+          "score": 0.2624,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Summary"
+        },
+        {
+          "rank": 2,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#016",
+          "score": 0.2588,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Simplifications"
+        },
+        {
+          "rank": 3,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#001",
+          "score": 0.2579,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Run (Windows PowerShell)"
+        },
+        {
+          "rank": 4,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#009",
+          "score": 0.251,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Results"
+        },
+        {
+          "rank": 5,
+          "source": "lab04/README.md",
+          "chunk_id": "lab04/README.md#010",
+          "score": 0.2501,
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Results > Building the B+ tree"
+        }
+      ],
+      "answer": "The B+ tree is in memory only (no pages on disk) and delete does not merge nodes. [2] The LSM tree has no write-ahead log, so the memtable is lost on a crash; it does not reload existing SSTables on start; one lock protects the whole tree; compaction runs in the foreground inside put. [2] B+ tree; point lookups and range scans, stable read cost; random page writes, splits. [1]",
+      "citations": [
+        {
+          "number": 1,
+          "chunk_id": "lab04/README.md#015",
+          "source": "lab04/README.md",
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Summary"
+        },
+        {
+          "number": 2,
+          "chunk_id": "lab04/README.md#016",
+          "source": "lab04/README.md",
+          "heading": "Lab 4 — Index Structures: B+ Tree, LSM Tree, R-Tree > Simplifications"
+        }
+      ],
+      "citation_check": true,
+      "citation_detail": "3 sentence(s) verified",
+      "key_facts": {
+        "maximum number of children": false
+      },
+      "key_facts_present": false,
+      "chunks": "200/40",
+      "k": 5,
+      "chunk_count": 186
+    }
+  ]
+}

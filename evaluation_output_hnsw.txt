@@ -1,0 +1,38 @@
+Corpus: 246 chunks, vocabulary 2105 terms, method hnsw, k 4, chunks 120/20 words
+
+Q1 (direct factual): status=answered  decision_correct=True  source_hit=True  citations_ok=True  key_facts=False
+   retrieved: ['lab04/README.md#018 0.3309', 'lab04/README.md#006 0.301', 'lab04/README.md#020 0.2793', 'lab04/README.md#016 0.2626']
+   answer: That is the reason write-heavy systems (RocksDB, Cassandra) use LSM trees, and it is not visible when the B+ tree is in RAM. [2] an R-tree insert has to choose a subtree at every level and sometimes split. [1] With 90% inserts the R-tree is only 2.6× ahead, an
+   reason: evidence rule satisfied
+
+Q2 (paraphrased): status=answered  decision_correct=True  source_hit=True  citations_ok=True  key_facts=False
+   retrieved: ['lab08/README.md#006 0.4361', 'lab08/README.md#007 0.4073', 'lab08/README.md#008 0.2991', 'lab08/README.md#011 0.2548']
+   answer: A data page may be written to disk only after every log record that changed it is on stable storage. [1] Name; Where it lives; Meaning. lsn; each log record; position of the record in the log. prev_lsn; each transaction record; previous record of the same tran
+   reason: evidence rule satisfied
+
+Q3 (two passages): status=answered  decision_correct=True  source_hit=True  citations_ok=True  key_facts=False
+   retrieved: ['lab04/README.md#003 0.2648', 'lab04/README.md#000 0.2388', 'lab04/README.md#018 0.2378', 'lab04/README.md#017 0.1964']
+   answer: File; What it is. bplus_tree.py; Concurrent B+ tree (latch crabbing) with bulk loading. lsm_tree.py; LSM tree: memtable, SSTable files with Bloom filter + sparse index, compaction. rtree.py; R-tree for 2-D data: window queries and k-nearest-neighbour search. t
+   reason: evidence rule satisfied
+
+Q4 (unrelated): status=insufficient_evidence  decision_correct=True  source_hit=None  citations_ok=True  key_facts=None
+   retrieved: ['lab04/README.md#012 0.2597', 'lab04/README.md#011 0.1312', 'lab02/README.md#003 0.0', 'lab02/README.md#005 0.0']
+   answer: The course guides do not cover this question.
+   reason: key term(s) not in the course guides: chip, chocolate, cookie, recipe (the question may rest on an unsupported premise)
+
+Q5 (misleading premise): status=insufficient_evidence  decision_correct=True  source_hit=None  citations_ok=True  key_facts=None
+   retrieved: ['lab08/disaster_recovery_plan.md#011 0.1627', 'lab08/README.md#000 0.0897', 'lab08/practice/STUDENT_TASK.md#003 0.0858', 'lab08/README.md#003 0.0833']
+   answer: The course guides do not cover this question.
+   reason: key term(s) not in the course guides: elect, election, raft (the question may rest on an unsupported premise)
+
+Comparison for Q1 (same embedding model and search method):
+  chunks 100/20  k=2  status=answered  key_facts=False  sources=['lab04/README.md']
+      answer: the B+ tree is in RAM. [1]
+  chunks 100/20  k=5  status=answered  key_facts=True  sources=['lab04/README.md']
+      answer: All values live in the leaves, and every leaf points to its right sibling, so a range scan finds the first leaf and then just walks sideways. order is the maximum number of children of an internal nod
+  chunks 200/40  k=2  status=answered  key_facts=False  sources=['lab04/README.md']
+      answer: The B+ tree is in memory only (no pages on disk) and delete does not merge nodes. [2] The LSM tree has no write-ahead log, so the memtable is lost on a crash; it does not reload existing SSTables on s
+  chunks 200/40  k=5  status=answered  key_facts=False  sources=['lab04/README.md']
+      answer: The B+ tree is in memory only (no pages on disk) and delete does not merge nodes. [2] The LSM tree has no write-ahead log, so the memtable is lost on a crash; it does not reload existing SSTables on s
+
+Wrote evaluation_results_hnsw.json

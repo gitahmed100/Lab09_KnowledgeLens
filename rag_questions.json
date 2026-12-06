@@ -1,0 +1,50 @@
+{
+  "description": "Five evaluation questions for KnowledgeLens. Expected sources were written before the evaluation was run. 'expect' is 'answer' when the guides contain the answer and 'abstain' when they do not. 'must_contain' lists phrases (case-insensitive) that a correct answer must include; they are used only as an automatic check.",
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "direct factual",
+      "question": "What does the order of a B+ tree mean?",
+      "expect": "answer",
+      "expected_sources": ["lab04/README.md"],
+      "must_contain": ["maximum number of children"],
+      "notes": "The guide states that order is the maximum number of children of an internal node."
+    },
+    {
+      "id": "Q2",
+      "type": "paraphrased",
+      "question": "Why does the system have to force its log records onto stable storage before it writes a changed page to disk?",
+      "expect": "answer",
+      "expected_sources": ["lab08/README.md"],
+      "must_contain": ["flushedlsn"],
+      "notes": "Paraphrase of the write-ahead rule. The lab 8 guide says a page may be written only after flushedLSN >= pageLSN."
+    },
+    {
+      "id": "Q3",
+      "type": "two passages",
+      "question": "How does latch crabbing keep concurrent B+ tree inserts safe, and how does a snapshot let a reader see a consistent version of the data?",
+      "expect": "answer",
+      "expected_sources": ["lab04/README.md", "lab07/README.md"],
+      "must_contain": ["latch", "snapshot"],
+      "notes": "Needs lab 4 for latch crabbing and lab 7 for snapshots. A single passage cannot cover both parts."
+    },
+    {
+      "id": "Q4",
+      "type": "unrelated",
+      "question": "What is the best recipe for chocolate chip cookies?",
+      "expect": "abstain",
+      "expected_sources": [],
+      "must_contain": [],
+      "notes": "No word of the question occurs in the guides."
+    },
+    {
+      "id": "Q5",
+      "type": "misleading premise",
+      "question": "Since Raft elects a new leader after a heartbeat timeout, why does the Raft implementation in Lab 8 use two-phase commit for its elections?",
+      "expect": "abstain",
+      "expected_sources": [],
+      "must_contain": [],
+      "notes": "Raft does not appear in labs 2-8 and the lab 8 guide does not describe Raft elections. The premise is unsupported."
+    }
+  ]
+}
